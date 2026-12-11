@@ -24,7 +24,7 @@ env:
 
 jobs:
   context:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -42,7 +42,7 @@ jobs:
           context: ${{ matrix.context }}
 
   multi-images:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -71,7 +71,7 @@ jobs:
         run: env|sort
 
   tag-schedule:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -105,7 +105,7 @@ jobs:
             type=sha
 
   tag-match:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -142,7 +142,7 @@ jobs:
             type=sha
 
   tag-semver:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -180,7 +180,7 @@ jobs:
             latest=${{ matrix.flavor-latest }}
 
   flavor:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -203,7 +203,7 @@ jobs:
             suffix=-bar
 
   images:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -224,7 +224,7 @@ jobs:
             name=ghcr.io/name/release,enable=${{ startsWith(github.ref, 'refs/tags/') }}
 
   custom-labels-annotations:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -254,7 +254,7 @@ jobs:
             org.opencontainers.image.vendor=MyFooCompany
 
   global-exps:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -284,7 +284,7 @@ jobs:
             type=raw,value=gexp-notdefbranch,enable={{is_not_default_branch}}
 
   json:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -314,7 +314,7 @@ jobs:
           echo "created=${{ fromJSON(steps.meta.outputs.json).labels['org.opencontainers.image.created'] }}"
 
   docker-push:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     services:
       registry:
         image: registry:2.8.3@sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
@@ -367,7 +367,7 @@ jobs:
           docker buildx imagetools inspect ${{ env.DOCKER_IMAGE }}:${{ steps.docker_meta.outputs.version }}
 
   bake:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -406,7 +406,7 @@ jobs:
             release
 
   sep-tags:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -440,7 +440,7 @@ jobs:
             console.log(`${{ steps.meta.outputs.tags }}`);
 
   output-env:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -477,7 +477,7 @@ jobs:
             DOCKER_METADATA_OUTPUT_JSON
 
   no-output-env:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     env:
       DOCKER_METADATA_SET_OUTPUT_ENV: false
     steps:
@@ -503,7 +503,7 @@ jobs:
           [[ "$(printenv | grep "^DOCKER_METADATA_OUTPUT_" | wc -l)" -eq 0 ]] || exit 1
 
   bake-annotations:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -544,7 +544,7 @@ jobs:
             release
 
   no-images:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -570,7 +570,7 @@ jobs:
         run: env|sort
 
   bake-path-context:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
@@ -597,7 +597,7 @@ jobs:
             release
 
   sha-short:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     strategy:
       fail-fast: false
       matrix:
@@ -627,7 +627,7 @@ jobs:
           DOCKER_METADATA_SHORT_SHA_LENGTH: ${{ matrix.short-length }}
 
   dump:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       -
         name: Checkout
