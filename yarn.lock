@@ -1342,12 +1342,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@renovate/pep440@npm:1.0.0":
+"@renovatebot/pep440@npm:1.0.0":
   version: 1.0.0
-  resolution: "@renovate/pep440@npm:1.0.0"
+  resolution: "@renovatebot/pep440@npm:1.0.0"
   dependencies:
     xregexp: "npm:4.4.1"
-  checksum: 10/70ec4e5a4b493dd869e3815a065a21d9b0ea2b311c1e8e0cb36c2c1740edfca2f091dbccbac4576589cdc0d3ed635be8cc24cb1462c8379e5bb4231440fca6e0
+  checksum: 10/215a965d9a780e5248baac97aeddbeb66b26aa588e1d3245b48a8dac253a83e51a2a4afe6c1af6c1bb8cdc18033f57875f50b39211376e5dd276c2f49570362a
   languageName: node
   linkType: hard
 
@@ -2671,7 +2671,7 @@ __metadata:
     "@actions/github": "npm:9.1.1"
     "@docker/actions-toolkit": "npm:0.100.0"
     "@eslint/js": "npm:10.0.1"
-    "@renovate/pep440": "npm:1.0.0"
+    "@renovatebot/pep440": "npm:1.0.0"
     "@types/node": "npm:24.19.5"
     "@types/semver": "npm:7.7.1"
     "@typescript-eslint/eslint-plugin": "npm:8.75.0"
