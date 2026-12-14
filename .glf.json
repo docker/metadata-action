@@ -1,0 +1,5 @@
+{
+  "replace": {
+    "@renovate/pep440@1.0.0": "./node_modules/@renovate/pep440/LICENSE.BSD"
+  }
+}
