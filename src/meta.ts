@@ -116,7 +116,7 @@ export class Meta {
     const currentDate = this.date;
     const commitDate = this.context.commitDate;
     const vraw = this.setValue(
-      handlebars.compile(tag.attrs['pattern'])({
+      Meta.compile(tag.attrs['pattern'])({
         date: function (format, options) {
           const m = moment(currentDate);
           let tz = 'UTC';
@@ -186,12 +186,12 @@ export class Meta {
     });
     if (semver.prerelease(vraw)) {
       if (Meta.isRawStatement(tag.attrs['pattern'])) {
-        vraw = this.setValue(handlebars.compile(tag.attrs['pattern'])(sver), tag);
+        vraw = this.setValue(Meta.compile(tag.attrs['pattern'])(sver), tag);
       } else {
-        vraw = this.setValue(handlebars.compile('{{version}}')(sver), tag);
+        vraw = this.setValue(Meta.compile('{{version}}')(sver), tag);
       }
     } else {
-      vraw = this.setValue(handlebars.compile(tag.attrs['pattern'])(sver), tag);
+      vraw = this.setValue(Meta.compile(tag.attrs['pattern'])(sver), tag);
       latest = true;
     }
 
@@ -236,7 +236,7 @@ export class Meta {
       }
     } else {
       vraw = this.setValue(
-        handlebars.compile(tag.attrs['pattern'])({
+        Meta.compile(tag.attrs['pattern'])({
           raw: function () {
             return vraw;
           },
@@ -370,6 +370,12 @@ export class Meta {
     return version;
   }
 
+  // Expressions are rendered as plain text, so disable the HTML escaping that
+  // Handlebars applies by default (e.g., "&" would become "&amp;").
+  private static compile(template: string): HandlebarsTemplateDelegate {
+    return handlebars.compile(template, {noEscape: true});
+  }
+
   public static isRawStatement(pattern: string): boolean {
     try {
       const hp = handlebars.parseWithoutProcessing(pattern);
@@ -400,7 +406,7 @@ export class Meta {
     const context = this.context;
     const currentDate = this.date;
     const commitDate = this.context.commitDate;
-    return handlebars.compile(val)({
+    return Meta.compile(val)({
       branch: function () {
         if (!/^refs\/heads\//.test(context.ref)) {
           return '';
