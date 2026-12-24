@@ -4910,3 +4910,39 @@ describe('sepTags', () => {
     expect(meta.getTags().join(inputs.sepTags)).toEqual(expTags);
   });
 });
+
+describe('global expressions escaping', () => {
+  // valid chars in a git ref that are escaped by default by Handlebars
+  const ref = `feat/a&b='c'<d>"e"\`f\``;
+
+  const getMeta = async (env: Record<string, string>, inputs: Partial<Inputs>): Promise<Meta> => {
+    process.env = {...dotenv.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'event_push_dev.env'))), ...env};
+    const toolkit = new Toolkit();
+    const repo = await toolkit.github.repoData();
+    return new Meta({...getInputs(), images: ['user/app'], ...inputs}, await getContext(ContextSource.workflow, toolkit), repo);
+  };
+
+  test('branch expression matches ref tag', async () => {
+    const env = {GITHUB_REF: `refs/heads/${ref}`};
+    const refMeta = await getMeta(env, {tags: ['type=ref,event=branch']});
+    const rawMeta = await getMeta(env, {tags: ['type=raw,value={{branch}}']});
+    expect(refMeta.getTags()).toEqual(['user/app:feat-a-b-c-d-e-f-']);
+    expect(rawMeta.getTags()).toEqual(refMeta.getTags());
+  });
+
+  test('branch expression in prefix', async () => {
+    const meta = await getMeta({GITHUB_REF: 'refs/heads/a&b'}, {tags: ['type=raw,value=foo,prefix={{branch}}-']});
+    expect(meta.getTags()).toEqual(['user/app:a-b-foo']);
+  });
+
+  test('labels and annotations', async () => {
+    const meta = await getMeta({GITHUB_REF: `refs/heads/${ref}`}, {labels: ['branch={{branch}}'], annotations: ['branch={{branch}}']});
+    expect(meta.getLabels()).toContain(`branch=${ref}`);
+    expect(meta.getAnnotations()).toContain(`branch=${ref}`);
+  });
+
+  test('tag expression in labels', async () => {
+    const meta = await getMeta({GITHUB_REF: `refs/tags/${ref}`}, {labels: ['tag={{tag}}']});
+    expect(meta.getLabels()).toContain(`tag=${ref}`);
+  });
+});
